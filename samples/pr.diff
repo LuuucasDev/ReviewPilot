@@ -1,0 +1,45 @@
+diff --git a/src/Orders/OrderService.cs b/src/Orders/OrderService.cs
+index 3f2a1b0..8c4d2e1 100644
+--- a/src/Orders/OrderService.cs
++++ b/src/Orders/OrderService.cs
+@@ -10,6 +10,18 @@ public class OrderService
+     private readonly IDbConnection _db;
+     private readonly ILogger<OrderService> _logger;
+ 
++    private const string ApiKey = "sk-ant-api03-abcdefghijklmnopqrstuvwxyz";
++
++    public Order GetOrder(string id)
++    {
++        var sql = "SELECT * FROM orders WHERE id = '" + id + "'";
++        return _db.QueryFirst<Order>(sql);
++    }
++
++    public void Sync()
++    {
++        try { _client.PushAsync().Wait(); } catch (Exception) { }
++    }
++
+     public async Task<decimal> TotalAsync(Guid customerId)
+     {
+         var orders = await _repo.ListAsync(customerId);
+diff --git a/src/Orders/Notifier.cs b/src/Orders/Notifier.cs
+new file mode 100644
+--- /dev/null
++++ b/src/Orders/Notifier.cs
+@@ -0,0 +1,8 @@
++public class Notifier
++{
++    public async void Notify(Order order)
++    {
++        Console.WriteLine($"Order {order.Id} paid");
++        // TODO: send email
++    }
++}
+diff --git a/package-lock.json b/package-lock.json
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -1,3 +1,3 @@
+ {
+-  "version": "1.0.0"
++  "version": "1.0.1"
+ }

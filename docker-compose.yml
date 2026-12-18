@@ -1,0 +1,10 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      # Without ANTHROPIC_API_KEY the heuristic reviewer is used.
+      Anthropic__ApiKey: ${ANTHROPIC_API_KEY:-}
+      GitHub__Token: ${GITHUB_TOKEN:-}
+      GitHub__WebhookSecret: ${GITHUB_WEBHOOK_SECRET:-}
